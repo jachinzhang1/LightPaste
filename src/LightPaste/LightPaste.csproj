@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <ProjectGuid>{6A09FBC6-29FD-40D6-98A9-3D5E0C16077B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LightPaste</RootNamespace>
+    <AssemblyName>轻贴</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>5</LangVersion>
+    <OutputPath>..\..\artifacts\$(Configuration)\</OutputPath>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <StartupObject>LightPaste.Desktop</StartupObject>
+    <WarningLevel>4</WarningLevel>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
+    <DefineConstants Condition="'$(Configuration)' == 'Debug'">DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Notice.cs" />
+    <Compile Include="UI\Main.cs" />
+    <Compile Include="UI\Roster.cs" />
+    <Compile Include="UI\Dialogs.cs" />
+    <Compile Include="UI\FirewallPrompt.cs" />
+    <Compile Include="Network\Discovery.cs" />
+    <Compile Include="Network\Firewall.cs" />
+    <Compile Include="Network\Identity.cs" />
+    <Compile Include="Network\Peer.cs" />
+    <Compile Include="Network\Transport.cs" />
+    <Compile Include="Network\Wire.cs" />
+    <Compile Include="Clipboard\ClipboardBridge.cs" />
+    <Compile Include="Clipboard\Parcel.cs" />
+    <Compile Include="Clipboard\VirtualFiles.cs" />
+    <None Include="Properties\app.manifest" />
+    <EmbeddedResource Include="Assets\App.ico">
+      <LogicalName>Logo</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Main.xaml">
+      <LogicalName>Main</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

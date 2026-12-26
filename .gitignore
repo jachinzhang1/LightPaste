@@ -1,0 +1,31 @@
+# Build, generated fixtures and IDE state
+/artifacts/
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.pdb
+*.exe
+*.dll
+*.zip
+*.log
+*.tmp
+TestResults/
+Thumbs.db
+.DS_Store
+
+# Device identities and private data, even when copied outside artifacts/
+identity.bin
+paired.txt
+devices.tsv
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*

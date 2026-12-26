@@ -1,0 +1,28 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,ps1,txt}]
+charset = utf-8-bom
+end_of_line = crlf
+
+[*.{xaml,csproj,manifest,sln}]
+end_of_line = crlf
+
+[*.sln]
+indent_style = tab
+
+[*.{csproj,manifest,yml}]
+indent_size = 2
+
+[*.cs]
+csharp_new_line_before_open_brace = all
+csharp_preserve_single_line_blocks = false
+csharp_preserve_single_line_statements = false
+dotnet_sort_system_directives_first = true
