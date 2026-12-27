@@ -16,7 +16,11 @@ $app = Join-Path $env:LOCALAPPDATA 'Programs\LightPaste'
 $profileDir = Join-Path $env:LOCALAPPDATA 'LightPaste'
 $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) '轻贴 LightPaste.lnk'
 $marker = 'HKCU:\Software\LightPaste\Installer'
-$uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+# Query Windows Installer directly. A per-user MSI can be registered without an
+# entry in the current user's conventional Uninstall registry key.
+$engine = New-Object -ComObject WindowsInstaller.Installer
+$upgradeCode = '{EE5C4F6D-08FE-41CC-BAF7-B27257321046}'
+if ($engine.RelatedProducts($upgradeCode).Count() -ne 0) { throw 'LightPaste is already registered.' }
 
 foreach ($path in @($app, $profileDir, $shortcut, $marker)) {
     if (Test-Path -LiteralPath $path) { throw 'An existing LightPaste installation or profile was found.' }
@@ -35,9 +39,10 @@ function Invoke-Package([string]$Label, [string]$Operation, [string]$Package, [i
 }
 
 function Assert-Installation([string]$Expected) {
-    $installed = @(Get-ChildItem -LiteralPath $uninstall | Get-ItemProperty |
-        Where-Object { $_.DisplayName -eq '轻贴 LightPaste' })
-    if ($installed.Count -ne 1 -or $installed[0].DisplayVersion -ne $Expected -or
+    $installed = @($engine.RelatedProducts($upgradeCode))
+    if ($installed.Count -ne 1 -or $engine.ProductState($installed[0]) -ne 5 -or
+        $engine.ProductInfo($installed[0], 'VersionString') -ne $Expected -or
+        $engine.ProductInfo($installed[0], 'AssignmentType') -ne '0' -or
         (Get-ItemPropertyValue -LiteralPath $marker -Name Version) -ne $Expected) {
         throw "Expected exactly one registered copy of $Expected"
     }
@@ -74,7 +79,7 @@ try {
     Invoke-Package 'uninstall' '/x' $msi
     if ((Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath $shortcut) -or
         (Test-Path -LiteralPath $marker) -or
-        (Get-ChildItem -LiteralPath $uninstall | Get-ItemProperty | Where-Object { $_.DisplayName -eq '轻贴 LightPaste' })) {
+        $engine.RelatedProducts($upgradeCode).Count() -ne 0) {
         throw 'Installer-owned data remained after uninstall'
     }
     if ((Get-Content -LiteralPath $sentinel -Raw).Trim() -ne 'test-profile') { throw 'Profile was modified' }
