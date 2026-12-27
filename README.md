@@ -4,13 +4,24 @@
 
 **Windows 10 / 11 x64** · **.NET Framework 4.8** · **[MIT](LICENSE)**
 
+## [下载最新版](https://github.com/jachinzhang1/LightPaste/releases/latest)
+
+在发布页的 **Assets** 中选择安装版或便携版。两台电脑可以分别使用不同的安装方式。
+
+| 文件 | 使用方式 |
+| --- | --- |
+| **`LightPaste-…-win-x64.msi`** | 双击安装，在开始菜单搜索「轻贴」。仅为当前用户安装，可在 Windows 设置中卸载。 |
+| `LightPaste-…-win-x64.zip` | 解压到固定目录，直接运行 `轻贴.exe`。 |
+
+升级前请退出轻贴。两种方式共用本机配对记录，卸载 MSI 会保留这些记录。当前安装程序未做代码签名，Windows 可能显示「未知发布者」。每个包均提供同名 `.sha256` 校验文件。
+
 ![轻贴主界面，左侧选择设备，右侧分别展示传出区和传入区](docs/images/main.png)
 
 *轻贴仅在你放入内容并点击发送后传输，收到内容也不会自动覆盖剪贴板。*
 
 ## 使用
 
-1. 两台电脑各运行一份 `轻贴.exe`。可使用同一局域网，也可使用能互访的 Tailscale 网络。
+1. 在两台电脑上打开轻贴。可使用同一局域网，也可使用能互访的 Tailscale 网络。
 2. 在发送端选择在线设备。列表中没有远端设备时，点击「添加设备」，填写远端设备的 IPv4 地址。
 3. 复制纯文本、截图或文件，切回轻贴按 **Ctrl + V**。核对预览和目标设备后点击「发送」或按 **Ctrl + Enter**。首次配对时，双方核对相同的配对码后再同意。
 4. 在接收端点击「复制」，切换到需要的应用按 **Ctrl + V**。粘贴文件时请保持轻贴运行，并在文件资源管理器中粘贴。
@@ -42,7 +53,10 @@
 .\scripts\Test.ps1               # 基础测试，不访问剪贴板或网络
 .\scripts\Test.ps1 -Interactive  # 加测隔离剪贴板、跨进程传输和桌面界面
 .\scripts\Pack.ps1               # 构建便携 ZIP 和 SHA-256 校验文件
+.\scripts\Pack.ps1 -WithInstaller # 同时构建 MSI、ZIP 及各自的 SHA-256 校验文件
 ```
+
+打包 MSI 还需要 Windows x64 上的 .NET 8 或更高版本运行时。首次构建从 NuGet 下载固定版本的 WiX 工具并校验哈希。使用轻贴的电脑无需安装 WiX 或 .NET 8。
 
 输出分别位于 `artifacts/tests` 和 `artifacts/packages`。交互测试需要 Windows 桌面、可创建隔离窗口站的权限和可用的本机 TCP 44382 端口。无法隔离剪贴板时会停止测试。
 

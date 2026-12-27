@@ -29,3 +29,5 @@ devices.tsv
 *.pem
 .env
 .env.*
+*.msi
+*.wixpdb

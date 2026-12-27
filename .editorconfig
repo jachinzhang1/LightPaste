@@ -12,13 +12,13 @@ trim_trailing_whitespace = true
 charset = utf-8-bom
 end_of_line = crlf
 
-[*.{xaml,csproj,manifest,sln}]
+[*.{xaml,csproj,manifest,sln,wxs}]
 end_of_line = crlf
 
 [*.sln]
 indent_style = tab
 
-[*.{csproj,manifest,yml}]
+[*.{csproj,manifest,yml,wxs}]
 indent_size = 2
 
 [*.cs]

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <!-- Keep the UpgradeCode and component IDs stable across versions. -->
+  <Package Name="轻贴 LightPaste" Manufacturer="LightPaste contributors"
+           Language="2052" Codepage="936" Version="$(var.AppVersion)"
+           ProductCode="970BBFEC-54EC-4407-9784-DD24$(var.ProductSuffix)"
+           UpgradeCode="EE5C4F6D-08FE-41CC-BAF7-B27257321046"
+           Scope="perUser" InstallerVersion="500" Compressed="yes">
+    <SummaryInformation Description="轻贴 · 局域网剪贴板" Codepage="936" />
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="已安装更新版本的轻贴。请使用较新的安装包。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Launch Condition="Installed OR NOT ALLUSERS" Message="轻贴仅支持为当前用户安装。" />
+    <Property Id="NET4RELEASE">
+      <RegistrySearch Id="Net4Release" Root="HKLM" Type="raw" Bitness="always64"
+                      Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" />
+    </Property>
+    <Launch Condition="Installed OR (NET4RELEASE AND NET4RELEASE &gt;= &quot;#528040&quot;)"
+            Message="轻贴需要 .NET Framework 4.8 或更高版本，请更新 Windows 后重试。" />
+
+    <Icon Id="LightPaste.ico" SourceFile="src\LightPaste\Assets\App.ico" />
+    <Property Id="ARPPRODUCTICON" Value="LightPaste.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jachinzhang1/LightPaste" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/jachinzhang1/LightPaste/issues" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/jachinzhang1/LightPaste/releases/latest" />
+
+    <!-- Never own the separate LocalAppDataFolder\LightPaste identity directory. -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="Programs" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="LightPaste">
+          <Component Id="LightPasteFiles" Guid="E60A3965-8804-46EB-985F-6BF6E247E46A">
+            <File Id="LightPasteExe" Source="artifacts\Release\轻贴.exe" />
+            <File Id="License" Source="LICENSE" />
+            <File Id="Guide" Source="docs\使用说明.txt" />
+            <RegistryValue Root="HKCU" Key="Software\LightPaste\Installer"
+                           Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes" />
+            <Shortcut Id="StartLightPaste" Directory="ProgramMenuFolder" Name="轻贴 LightPaste"
+                      Target="[#LightPasteExe]" Description="在局域网内分享剪贴板"
+                      Icon="LightPaste.ico" WorkingDirectory="INSTALLFOLDER" />
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+            <!-- RemoveFolder acts only on empty directories, never recursively. -->
+            <RemoveFolder Id="RemoveEmptyPrograms" Directory="Programs" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Main" Title="轻贴 LightPaste" Level="1">
+      <ComponentRef Id="LightPasteFiles" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_Minimal" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="从开始菜单搜索“轻贴”即可启动。首次使用时，请在两台电脑上核对配对码。" />
+    <WixVariable Id="WixUILicenseRtf" Value="artifacts\installer\License.rtf" />
+    <WixVariable Id="WixUIDialogBmp" Value="artifacts\installer\Dialog.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="artifacts\installer\Banner.bmp" />
+  </Package>
+</Wix>
