@@ -1,14 +1,16 @@
-﻿轻贴 1.0.3   |   局域网剪贴板
+﻿轻贴 1.0.4   |   局域网剪贴板
 适用环境为 Windows 10 / 11 x64，需 .NET Framework 4.8 或更高版本。
 
 安装与更新
   • 从 https://github.com/jachinzhang1/LightPaste/releases/latest 下载。
-  • MSI 安装版只为当前用户安装。双击 MSI，按提示完成安装，在开始菜单
-    搜索「轻贴」。默认目录为 %LOCALAPPDATA%\Programs\LightPaste。
+  • 双击 MSI，在“目标文件夹”页面点击“更改”，选择当前用户可写的专用目录。
+    默认目录为 %LOCALAPPDATA%\Programs\LightPaste。安装完成后，双击桌面的
+    “轻贴”快捷方式即可启动，也可以在开始菜单中搜索“轻贴”。
   • ZIP 便携版解压到固定目录后，双击「轻贴.exe」运行。
   • 更新前请完成文件粘贴并退出轻贴。安装版直接运行新版 MSI 即可。
-    从便携版切换时，原来的便携文件会保留。如防火墙提示，请核对程序路径。
-  • 在 Windows 设置的「应用」中卸载「轻贴 LightPaste」。卸载仅移除安装版，
+    升级时可保留安装路径或选择新位置。原来的便携文件会保留。
+    若更改安装位置后出现防火墙提示，请核对程序路径。
+  • 在 Windows 设置的「应用」中卸载「轻贴 LightPaste」。卸载会移除程序和两个快捷方式，
     保留 %LOCALAPPDATA%\LightPaste 中的身份和配对记录。
 
 开始使用

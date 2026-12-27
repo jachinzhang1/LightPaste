@@ -1,4 +1,4 @@
-﻿# Render the WiX Minimal background and license from the same inputs as the app.
+﻿# Render the WiX wizard background and license from the same inputs as the app.
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Version)
 $ErrorActionPreference = 'Stop'
@@ -69,7 +69,7 @@ function ConvertTo-RtfText([string]$Text) {
 }
 
 $intro = ConvertTo-RtfText "轻贴 $Version  ·  Windows x64"
-$details = ConvertTo-RtfText "仅为当前用户安装，在开始菜单添加快捷方式。安装或升级前，请先退出轻贴。"
+$details = ConvertTo-RtfText "仅为当前用户安装，在桌面和开始菜单添加快捷方式。请先退出轻贴，在下一步选择有写入权限的安装目录。"
 $license = ConvertTo-RtfText (Get-Content -Raw -Encoding UTF8 -LiteralPath "$root\LICENSE")
 $rtf = "{\rtf1\ansi\deff0\uc1{\fonttbl{\f0\fnil Microsoft YaHei UI;}{\f1\fswiss Segoe UI;}}" +
        "\f0\fs20\b $intro\b0\par\fs18 $details\par\par\f1\fs18 $license}"

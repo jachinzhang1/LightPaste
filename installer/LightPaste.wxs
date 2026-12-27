@@ -26,6 +26,17 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/jachinzhang1/LightPaste/issues" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/jachinzhang1/LightPaste/releases/latest" />
 
+    <!-- Seed the directory once, before costing. An explicit selection always wins. -->
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="PREVIOUSFOLDER" Secure="yes">
+      <RegistrySearch Id="PreviousInstallFolder" Root="HKCU" Bitness="always64"
+                      Key="Software\LightPaste\Installer" Name="InstallFolder" Type="raw" />
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[PREVIOUSFOLDER]" Sequence="first"
+                 Before="CostFinalize" Condition="PREVIOUSFOLDER AND NOT INSTALLFOLDER" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" Sequence="execute"
+                 Before="RegisterProduct" />
+
     <!-- Never own the separate LocalAppDataFolder\LightPaste identity directory. -->
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="Programs" Name="Programs">
@@ -36,6 +47,11 @@
             <File Id="Guide" Source="docs\使用说明.txt" />
             <RegistryValue Root="HKCU" Key="Software\LightPaste\Installer"
                            Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes" />
+            <RegistryValue Root="HKCU" Key="Software\LightPaste\Installer"
+                           Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" />
+            <Shortcut Id="DesktopLightPaste" Directory="DesktopFolder" Name="轻贴"
+                      Target="[#LightPasteExe]" Description="在局域网内分享剪贴板"
+                      Icon="LightPaste.ico" WorkingDirectory="INSTALLFOLDER" />
             <Shortcut Id="StartLightPaste" Directory="ProgramMenuFolder" Name="轻贴 LightPaste"
                       Target="[#LightPasteExe]" Description="在局域网内分享剪贴板"
                       Icon="LightPaste.ico" WorkingDirectory="INSTALLFOLDER" />
@@ -48,12 +64,13 @@
     </StandardDirectory>
 
     <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
     <Feature Id="Main" Title="轻贴 LightPaste" Level="1">
       <ComponentRef Id="LightPasteFiles" />
     </Feature>
 
-    <ui:WixUI Id="WixUI_Minimal" />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="从开始菜单搜索“轻贴”即可启动。首次使用时，请在两台电脑上核对配对码。" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="双击桌面上的“轻贴”即可启动，也可从开始菜单打开。首次使用时，请在两台电脑上核对配对码。" />
     <WixVariable Id="WixUILicenseRtf" Value="artifacts\installer\License.rtf" />
     <WixVariable Id="WixUIDialogBmp" Value="artifacts\installer\Dialog.bmp" />
     <WixVariable Id="WixUIBannerBmp" Value="artifacts\installer\Banner.bmp" />
