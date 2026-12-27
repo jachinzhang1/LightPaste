@@ -47,8 +47,17 @@ function Assert-Installation([string]$Expected) {
         throw "Expected exactly one registered copy of $Expected"
     }
     if (!(Test-Path -LiteralPath $shortcut)) { throw 'Missing Start menu shortcut' }
-    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
-    if ($link.TargetPath -ne "$app\轻贴.exe") { throw 'Unexpected shortcut target' }
+    # Resolve the installed .lnk through Explorer's Unicode shell interface.
+    $shell = New-Object -ComObject Shell.Application
+    $programs = $shell.NameSpace((Split-Path -Parent $shortcut))
+    $target = $programs.ParseName((Split-Path -Leaf $shortcut)).GetLink().Path
+    $exe = Join-Path $app '轻贴.exe'
+    if (!$target -or !(Test-Path -LiteralPath $target -PathType Leaf) -or
+        (Get-Item -LiteralPath $target).FullName -ne (Get-Item -LiteralPath $exe).FullName) {
+        $display = ([string]$target).Replace($env:USERPROFILE, '%USERPROFILE%')
+        $names = (Get-ChildItem -LiteralPath $app -Name -ErrorAction SilentlyContinue) -join ', '
+        throw "Shortcut points to '$display'. Installed files: $names"
+    }
     foreach ($source in @($bin, "$root\LICENSE", "$root\docs\使用说明.txt")) {
         $path = Join-Path $app (Split-Path -Leaf $source)
         if ((Get-FileHash -LiteralPath $path).Hash -ne (Get-FileHash -LiteralPath $source).Hash) {
